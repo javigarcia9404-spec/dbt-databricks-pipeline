@@ -1,0 +1,9 @@
+sources:
+  - name: jobs
+    database: raw
+    schema: jobs
+    tables:
+      - name: raw_job_postings
+        description: Job postings data from the jobs database.
+      - name: raw_job_skills
+        description: Job skills data from the jobs database.
