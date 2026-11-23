@@ -10,9 +10,8 @@ models:
         description: "Company offering the job."
       - name: search_location
         description: "Location of the job."
-      - name: posted_date
+      - name: job_posted_at
         description: "Date when the job was posted."
-  
 
   - name: stg_job_skills
     description: "Staging model for job skills data."
