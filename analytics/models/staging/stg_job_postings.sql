@@ -38,7 +38,7 @@ WITH source AS (
         ARRAY_CONTAINS(
             extensions,
             '{{keyword}}'
-        ) AS {{keyword | lower | replace(' ', '_')}}
+        ) AS has_{{slugify(keyword)}}
         {{-"," if not loop.last}}
         {% endfor %}
     
