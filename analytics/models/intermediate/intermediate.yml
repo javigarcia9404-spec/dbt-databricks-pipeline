@@ -1,0 +1,8 @@
+models:
+  - name: int_skill_observation
+    description: "Intermediate model for skill observations."
+    columns:
+      - name: skill_id
+        description: skill key; the grain
+      - name: postings_with_skill
+        description: amount of postings with this skill
