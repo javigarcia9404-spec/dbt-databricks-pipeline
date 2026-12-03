@@ -4,6 +4,14 @@ models:
     columns:
       - name: job_id
         description: "Unique identifier for the job posting."
+        data_tests:
+          - not_null
+      - name: search_term
+        description: The role the scraper searched for; exactly three values by construction.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values : ['Data Engineer','Data Analyst','Data Scientist']
       - name: job_title
         description: "Title of the job posting."
       - name: company_name
@@ -12,6 +20,28 @@ models:
         description: "Location of the job."
       - name: job_posted_at
         description: "Date when the job was posted."
+      - name: job_schedule_type
+        description: >
+          As scraped; 12,252 nulls stay null (documented, not fixed). 17 distinct values in
+          the wild, including combos like 'Full-time and Part-time' (25,242 rows), so the naive
+          four-value test below fails 28,776 rows by design: the 3.09.2 finding, kept visible at
+          warn severity instead of silently "fixed".
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Full-time', 'Part-time', 'Contractor', 'Internship']
+              config:
+                severity: warn
+      - name: job_salary
+        description: Raw salary text, kept unparsed; the snapshot lesson diffs it across scrapes.
+      - name: salary_min
+        description: Lower bound parsed from the salary text; the single value when no range is given.
+        data_tests:
+          - non_negative
+      - name: salary_max
+        description: Upper bound parsed from the salary text; the single value when no range is given.
+        data_tests:
+          - non_negative
 
   - name: stg_job_skills
     description: "Staging model for job skills data."

@@ -6,4 +6,4 @@ SELECT
     skill_id,
     COUNT(DISTINCT job_id) AS postings_with_skill
 FROM job_skills
-GROUP BY skill_id
+GROUP BY skill_idcle
