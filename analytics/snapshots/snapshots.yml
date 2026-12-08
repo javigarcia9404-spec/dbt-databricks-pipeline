@@ -1,6 +1,6 @@
 snapshots:
   - name: job_postings_snapshot
-    relation: ref('stg_job_postings')
+    relation: ref('stg_job_postings_current')
     description:  "Snapshot of job postings data."
     config:
       schema: snapshots
